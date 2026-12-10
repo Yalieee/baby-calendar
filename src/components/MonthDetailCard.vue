@@ -1,6 +1,8 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
 import ContentSection from './ContentSection.vue'
+import MilestoneSection from './MilestoneSection.vue'
+import RedFlagSection from './RedFlagSection.vue'
 import VaccineSection from './VaccineSection.vue'
 
 const props = defineProps({
@@ -53,6 +55,13 @@ const sections = computed(() => [
     icon: 'mdi-account-heart-outline',
     color: 'deep-purple',
   },
+  {
+    key: 'learning',
+    title: '學習活動',
+    items: props.month.learning ?? [],
+    icon: 'mdi-book-open-variant',
+    color: 'green',
+  },
 ])
 
 function setSectionRef(key, element) {
@@ -94,7 +103,7 @@ watch(
         </div>
         <h2 class="month-detail-title">{{ month.label }}</h2>
         <p class="month-detail-subtitle">
-          依照這個階段整理發展、常見狀況、照顧方式與疫苗資訊。
+          依照這個階段整理發展、里程碑、學習活動、常見狀況、照顧方式、警訊與疫苗資訊。
         </p>
       </div>
     </div>
@@ -115,6 +124,22 @@ watch(
             :color="section.color"
             :highlighted="highlightSection === section.key"
             :highlighted-text="highlightSection === section.key ? highlightText : ''"
+          />
+        </v-col>
+        <v-col cols="12">
+          <MilestoneSection
+            :ref="(element) => setSectionRef('milestones', element)"
+            :milestones="props.month.milestones ?? []"
+            :highlighted="highlightSection === 'milestones'"
+            :highlighted-text="highlightSection === 'milestones' ? highlightText : ''"
+          />
+        </v-col>
+        <v-col cols="12">
+          <RedFlagSection
+            :ref="(element) => setSectionRef('red_flag', element)"
+            :red-flag="props.month.red_flag ?? ''"
+            :highlighted="highlightSection === 'red_flag'"
+            :highlighted-text="highlightSection === 'red_flag' ? highlightText : ''"
           />
         </v-col>
         <v-col cols="12">

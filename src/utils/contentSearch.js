@@ -21,6 +21,36 @@ export function buildSearchIndex(months, commonContent) {
       }
     }
 
+    for (const milestone of month.milestones ?? []) {
+      items.push({
+        monthId: month.id,
+        monthLabel: month.label,
+        section: 'milestones',
+        sectionLabel: '成長里程碑',
+        text: milestone.skill,
+      })
+    }
+
+    for (const text of month.learning ?? []) {
+      items.push({
+        monthId: month.id,
+        monthLabel: month.label,
+        section: 'learning',
+        sectionLabel: '學習活動',
+        text,
+      })
+    }
+
+    if (month.red_flag) {
+      items.push({
+        monthId: month.id,
+        monthLabel: month.label,
+        section: 'red_flag',
+        sectionLabel: '就醫警訊',
+        text: month.red_flag,
+      })
+    }
+
     for (const vaccine of month.vaccines ?? []) {
       items.push({
         monthId: month.id,
