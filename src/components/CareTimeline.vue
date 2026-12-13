@@ -4,6 +4,7 @@ import { getAllMonths, getCommonContent } from '../content/index.js'
 import { formatMonthLabel, getBabyMonthIndex } from '../utils/birthday.js'
 import ContentSearch from './ContentSearch.vue'
 import MonthDetailCard from './MonthDetailCard.vue'
+import ScreeningTimeline from './ScreeningTimeline.vue'
 
 const props = defineProps({
   birthday: {
@@ -19,6 +20,7 @@ const highlightSection = ref('')
 const highlightText = ref('')
 const monthDetailRef = ref(null)
 const warningAlertRef = ref(null)
+const screeningRef = ref(null)
 let isSearchNavigation = false
 
 const currentMonthId = computed(() => getBabyMonthIndex(props.birthday))
@@ -53,7 +55,8 @@ async function handleSearchSelect(result) {
 
   if (result.monthId === null) {
     await nextTick()
-    warningAlertRef.value?.$el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const targetRef = result.section === 'screening_timeline' ? screeningRef : warningAlertRef
+    targetRef.value?.$el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     isSearchNavigation = false
     return
   }
@@ -123,6 +126,14 @@ async function handleSearchSelect(result) {
       :is-current="selectedMonth.id === currentMonthId"
       :highlight-section="highlightSection"
       :highlight-text="highlightText"
+      class="mb-6"
+    />
+
+    <ScreeningTimeline
+      ref="screeningRef"
+      :timeline="commonContent.screening_timeline"
+      :highlighted="highlightSection === 'screening_timeline'"
+      :highlighted-text="highlightSection === 'screening_timeline' ? highlightText : ''"
       class="mb-6"
     />
 

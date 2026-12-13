@@ -62,6 +62,18 @@ export function buildSearchIndex(months, commonContent) {
     }
   }
 
+  for (const lane of commonContent.screening_timeline?.lanes ?? []) {
+    for (const item of lane.items ?? []) {
+      items.push({
+        monthId: null,
+        monthLabel: '全站參考',
+        section: 'screening_timeline',
+        sectionLabel: '篩檢時間軸',
+        text: `${lane.country} ${item.label}（${item.age}）`,
+      })
+    }
+  }
+
   for (const sign of commonContent.common_warning_signs ?? []) {
     items.push({
       monthId: null,
